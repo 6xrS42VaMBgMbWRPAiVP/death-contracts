@@ -64,6 +64,12 @@ contract BlocksData {
     mapping(
       address => mapping(                     // Data namespace.
         uint256 => mapping(                   // Chain ID.
+          uint256 => uint256) ) )             // Data entry (fork event).
+      public                                  // Total blocktimes
+        blocktimesNo;                         // chain id/event mapping.
+    mapping(
+      address => mapping(                     // Data namespace.
+        uint256 => mapping(                   // Chain ID.
           uint256 => uint256 ) ) )            // Height (block number).
       public                                  // Amount of available data entries
         events;                               // (fork events) for an height.
@@ -179,6 +185,9 @@ contract BlocksData {
         _lower < _upper,
         "Second argument must be greater "
         "than second argument.");
+      if ( _lower == _upper ) {
+        return _upper;
+      }
       uint256 _block_current =
         block.number;
       uint256 _block_target =
@@ -202,76 +211,56 @@ contract BlocksData {
           randaos[
             _namespace][
               _block_target];
+        shm[
+          _namespace][
+            _pid] =
+          0;
+        uint256
+          _randao_max =
+            type(
+              uint256).max;
+        uint256
+          _range =
+            _upper - lower;
+        uint256
+          _length =
+            _randao_max / _range;
+        for ( _event = 0;
+              _event <= _range;
+              _event++; ) {
+          _event_lower =
+            _length * _event;
+          _event_upper =
+            _length * ( _event + 1 );
+          if ( _event_lower < _randao &&
+               _randao <= _event_upper ) {
+            break;
+	  }
+        }
       }
-      uint256 _block_current =
-        block.number;
-      uint256 _block_target =
-        _block_current + _time;
-      shm[
-        _namespace][
-          _pid] =
-        _block_target;
+      return _event;
     }
 
     /**
-     * @dev randInt height for a blockchain.
-     * @param _upper_id  Chain ID.
-     * @param _lower     Input height (block number).
-     * @param _time      Fork event.
+     * @dev Evaluates blocktime.
+     * @param _namespace Chain ID.
+     * @param _chain_id Chain ID.
+     * @param _height Input height (block number).
+     * @param _event Fork event.
      */
-    function randInt(
-      uint256 _lower,
-      uint256 _upper,
-      uint256 _time)
-      public
-      view {
-      address _namespace =
-        msg.sender;
-      require(
-        _lower < _upper,
-        "Second argument must be greater "
-        "than second argument.");
-      uint256 _block_current =
-        block.number;
-      uint256 _block_target =
-        _block_current + _time;
-      uint256 _pid_max =
-        pid[
-          _namespace];
-      require(
-        _pid_max < _pid );
-      shm[
-        _namespace][
-          _pid] =
-        _block_target;
-    }
-
-    /**
-     * @dev randInt height for a blockchain.
-     * @param _upper_id Chain ID.
-     * @param _lower Input height (block number).
-     * @param _time Fork event.
-     */
-    function randInt(
-      uint256 _lower,
-      uint256 _upper,
-      uint256 _time)
-      public
-      view {
-      address _namespace =
-        msg.sender;
-      require(
-        _lower < _upper,
-        "Second argument must be greater "
-        "than second argument.");
-      uint256 _block_current =
-        block.number;
-      uint256 _block_target =
-        _block_current + _time;
-      shm[
-        _namespace][
-          _pid] =
-        _block_target;
+    function setBlocktime(
+      address _namespace,
+      uint256 _chain_id,
+      uint256 _height)
+      public {
+      if ( _chain_id == 0 ) {
+        require(
+          _height < block.number );
+      }
+      else {
+        // TODO:
+        //   write time evaluation functions
+	true;
       }
     }
 
@@ -283,6 +272,7 @@ contract BlocksData {
      * @param _event Fork event.
      */
     function checkHeight(
+      uint256 _namespace,
       uint256 _chain_id,
       uint256 _height)
       public
