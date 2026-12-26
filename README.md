@@ -33,7 +33,7 @@ Death contracts.
 
 This repository can be imported as a submodule
 by applications which integrate with
-[`libeath`](
+[`libdeath`](
   https://github.com/themartiancompany/libdeath).
 
 The repository contains, together with the contracts,

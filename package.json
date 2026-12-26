@@ -1,6 +1,6 @@
 { "name": "death-contracts",
   "version":
-    "0.0.0",
+    "0.0.1",
   "description":
     "JavaScript programs and libraries to enable seamless development of native computer applications designed to interact with the Death Library.",
   "funding": {
@@ -23,9 +23,10 @@
   ],
   "keywords": [
     "ur",
-    "hip",
+    "death",
     "time",
     "clock",
+    "hip",
     "evmfs",
     "fs",
     "dogeos",
@@ -41,16 +42,16 @@
   "main":
     "./data-get",
   "homepage":
-    "https://github.com/themartiancompany/libtime",
+    "https://github.com/themartiancompany/libdeath",
   "bugs": {
     "url":
-      "https://github.com/themartiancompany/time-contracts/issues"
+      "https://github.com/themartiancompany/death-contracts/issues"
   },
   "repository": {
     "type":
       "git",
     "url":
-      "git+https://github.com/themartiancompany/time-contracts.git"
+      "git+https://github.com/themartiancompany/death-contracts.git"
   },
   "license":
     "AGPL-3.0-or-later",
