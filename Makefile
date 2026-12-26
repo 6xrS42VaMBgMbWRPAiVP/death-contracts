@@ -26,8 +26,8 @@
 
 SHELL=bash
 PREFIX ?= /usr/local
-_PROJECT=libtime
-_PROJECT_NPM=time-contracts
+_PROJECT=libdeath
+_PROJECT_NPM=death-contracts
 _NAMESPACE=themartiancompany
 SOLIDITY_COMPILER_BACKEND ?= solc
 DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)

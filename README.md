@@ -26,19 +26,19 @@
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
 
-# Ethereum Time Library (`libtime`) Contracts
+# Death contracts (`death-contracts`)
 
 Solidity source code contracts for the
-Ethereum Time Library (ETL).
+Death contracts.
 
 This repository can be imported as a submodule
 by applications which integrate with
-[`libtime`](
-  https://github.com/themartiancompany/libtime).
+[`libeath`](
+  https://github.com/themartiancompany/libdeath).
 
 The repository contains, together with the contracts,
 a Javascript module which contains
-a loading function for the Time Library contracts data,
+a loading function for the Death contracts data,
 such as its source, its ABI and bytecode for the
 available deployments is provided.
 
@@ -63,9 +63,9 @@ the `docs` directory in the main
 repository.
 
 The submodule name for the documentation
-is `libtime-docs`.
+is `libdeath-docs`.
 
 ## License
 
-The Ethereum Virtual File System is released under the terms of the
+The Death contracts are released under the terms of the
 GNU Affero General Public License Version 3.
